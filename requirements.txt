@@ -1,0 +1,10 @@
+torch
+stable-baselines3
+gymnasium
+numpy
+matplotlib
+pandas
+tensorboard
+pyyaml
+plotly
+dash

@@ -1,0 +1,361 @@
+:root {
+  --bg: #e9eef5;
+  --panel: #ffffff;
+  --ink: #102033;
+  --muted: #66758a;
+  --line: #d5deea;
+  --brand: #0f766e;
+  --blue: #2563eb;
+  --slate: #475569;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 14px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+
+.hero > div,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.hero > div:first-child {
+  padding: 18px 20px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 25px;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+h3 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+p {
+  margin-top: 8px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.top-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+
+.metric-card,
+.result-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+  padding: 12px;
+}
+
+.metric-card span,
+.result-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.metric-card strong,
+.result-card strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.62fr) minmax(720px, 1.7fr);
+  grid-template-areas:
+    "target flight"
+    "training training";
+  gap: 14px;
+}
+
+.target-panel {
+  grid-area: target;
+}
+
+.flight-panel {
+  grid-area: flight;
+}
+
+.training-panel {
+  grid-area: training;
+}
+
+.panel-title {
+  padding: 14px 16px 8px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.flight-graph {
+  height: 680px;
+  min-height: 680px;
+}
+
+.view-row,
+.primary-actions,
+.coordinate-actions {
+  display: grid;
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+.view-row {
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: 8px;
+}
+
+.primary-actions {
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 8px;
+}
+
+.coordinate-actions {
+  grid-template-columns: 1fr 1fr;
+}
+
+.xyz-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 16px 0;
+}
+
+.xyz-inputs label {
+  display: block;
+  margin: 0;
+  font-weight: 700;
+}
+
+.xyz-inputs span {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.xyz-inputs input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.94);
+}
+
+.view-row button {
+  background: #334155;
+}
+
+.primary-actions button:nth-child(2),
+.primary-actions button:nth-child(3) {
+  background: var(--slate);
+}
+
+.coordinate-actions button:nth-child(2) {
+  background: var(--blue);
+}
+
+.status-text {
+  margin: 0 16px 14px;
+  padding: 12px;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  background: #f0f9ff;
+  color: #075985;
+  line-height: 1.5;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+.coordinate-list {
+  padding: 0 16px 16px;
+}
+
+.coordinate-list h3 {
+  margin-bottom: 10px;
+}
+
+.coord-table {
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.coord-row {
+  display: grid;
+  grid-template-columns: 1.1fr repeat(3, 0.8fr);
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  background: #f8fafc;
+  padding: 0;
+}
+
+.coord-row:last-child {
+  border-bottom: 0;
+}
+
+.coord-row span,
+.coord-row strong {
+  display: block;
+  min-width: 0;
+  padding: 8px 10px;
+  line-height: 1.35;
+  border-right: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.coord-row span:last-child,
+.coord-row strong:last-child {
+  border-right: 0;
+}
+
+.coord-row span {
+  color: var(--muted);
+}
+
+.coord-row strong {
+  font-size: 14px;
+}
+
+.coord-head {
+  background: #eef5fb;
+}
+
+.coord-head span {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.deepseek-box {
+  padding: 0 16px 14px;
+}
+
+.deepseek-box label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 700;
+}
+
+.command-box {
+  display: block;
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+}
+
+.deepseek-box button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.demo-toggle {
+  margin: 0 16px 14px;
+  padding: 10px 12px;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #92400e;
+  line-height: 1.45;
+}
+
+@media (max-width: 1220px) {
+  .hero,
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard {
+    grid-template-areas:
+      "target"
+      "flight"
+      "training";
+  }
+
+  .top-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .xyz-inputs,
+  .primary-actions,
+  .coordinate-actions,
+  .view-row {
+    grid-template-columns: 1fr;
+  }
+}

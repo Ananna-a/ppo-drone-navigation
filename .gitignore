@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 虚拟环境
+.venv/
+.pip-cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+_desktop.ini
+
+# 环境变量与密钥
+.env
+*.env
+*.key
+
+# 日志
+logs/
+*.log
+
+# 输出 / 训练产物
+outputs/
+models/checkpoints/
+
+# LaTeX 编译产物
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.synctex
+
+# 报告（含个人信息）
+report/
+
+# 开发计划
+docs/
+
+# 临时文件
+.tmp/
+wheels/

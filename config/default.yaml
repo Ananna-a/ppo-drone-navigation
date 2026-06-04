@@ -1,0 +1,34 @@
+env:
+  space_size: [20.0, 20.0, 12.0]
+  obstacle_count: 5
+  obstacle_radius: 1.5
+  nearest_obstacle_count: 3
+  dt: 0.2
+  max_acceleration: 0.5
+  max_horizontal_speed: 1.5
+  min_height: 0.5
+  max_height: 12.0
+  goal_radius: 1.0
+  max_episode_steps: 300
+  start_position: [2.0, 2.0, 1.5]
+  start_velocity_std: 0.05
+  safe_margin: 0.8
+
+ppo:
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 256
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.0
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+train:
+  seed: 42
+  n_envs: 8
+  total_timesteps: 300000
+  model_dir: models
+  log_dir: logs
+  tensorboard_log: logs/tensorboard
